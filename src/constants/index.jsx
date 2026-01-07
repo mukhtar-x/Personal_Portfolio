@@ -68,7 +68,14 @@ export const PROJECTS = [
   //   technologies: ["React"],
   //   link: "https://web-page-react-js.vercel.app/"
   // },
- {
+  {
+    title: "SilkShine WebApp",
+    image: "https://i.ibb.co/99wRLCKD/logo.jpg",
+    description: "SilkShine is a sales webapp designed to selling Oils and cosmetics.",
+    technologies: ["React", "TailwindCss", "Firebase", "Firestore", "Twilio"],
+    link: "https://silkshine.site/"
+  },
+  {
     title: "Trego Rent App",
     image: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0a/ba/4d/0aba4d91-e268-c963-981c-87d645a639c1/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/230x0w.webp",
     description: "Trego is a rental and sales app designed to simplify the process of renting and selling real estate and vehicles. It offers features like integrated messaging, one-click booking, personal accounts, and an interactive map to easily find listings near you.",

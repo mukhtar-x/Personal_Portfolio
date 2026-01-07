@@ -2,84 +2,73 @@ import React from "react";
 import { PROJECTS } from "../constants/index";
 import { motion } from "framer-motion";
 
-const cardVariants = {
-  offscreen: { opacity: 0, y: 30 },
-  onscreen: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
-
 const Projects = () => {
   return (
-    <div className="pb-20 px-4 lg:px-20">
-      {/* Section Heading */}
-      <motion.h2
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -30 }}
-        transition={{ duration: 1 }}
-        className="my-20 text-center text-4xl lg:text-5xl text-white font-bold tracking-wide"
-      >
-        Projects
-      </motion.h2>
-
-      {/* Projects Grid */}
+    <div className="pb-24 px-4 lg:px-12">
       <motion.div
-        initial="offscreen"
-        whileInView="onscreen"
-        viewport={{ once: true, amount: 0.2 }}
-        className="grid grid-cols-1 xl:grid-cols-2 gap-8"
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 40 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        className="text-center mb-20"
       >
-        {PROJECTS.map((item, index) => {
-          const isEven = index % 2 === 0;
-          return (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-              className={`flex flex-col lg:flex-row items-center hover:border-white/50 border border-white/0 bg-white/10 backdrop-blur-3xl rounded-2xl p-4 lg:p-6 shadow-md hover:shadow-xl transition-all
-                ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"}`}
-            >
-              {/* Image */}
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                className="w-full lg:w-1/2 mb-4 lg:mb-0 flex-shrink-0 rounded-2xl overflow-hidden flex justify-center items-center"
-              >
+        <h2 className="text-4xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white">
+          Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-400 dark:from-violet-400 dark:to-cyan-400">Projects</span>
+        </h2>
+      </motion.div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {PROJECTS.map((item, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: index * 0.1, ease: "easeOut" }}
+            className="group relative"
+          >
+            <div className="absolute -inset-0.5 bg-gradient-to-tr from-indigo-500 to-emerald-500 rounded-2xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-700"></div>
+
+            <div className="relative h-full flex flex-col bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:border-indigo-500/30">
+              <div className="relative h-52 overflow-hidden p-2">
                 <img
                   src={item?.image}
                   alt={item?.title}
-                  className="w-full h-40 lg:h-48 object-contain"
+                  className="w-full h-full rounded-lg object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
-              </motion.div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                  <a
+                    href={item?.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white bg-indigo-600 dark:bg-indigo-500 px-5 py-2 rounded-full text-xs font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 shadow-lg hover:bg-indigo-700 dark:hover:bg-indigo-400"
+                  >
+                    View Project
+                  </a>
+                </div>
+              </div>
 
-              {/* Content */}
-              <motion.div
-                className="w-full lg:w-1/2 flex flex-col justify-center lg:px-6"
-                initial={{ opacity: 0, x: isEven ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <a href={item?.link}>
-                  <h3 className="mb-3 text-2xl lg:text-3xl font-semibold text-white hover:underline">
-                    {item?.title}
-                  </h3>
-                </a>
-                <p className="text-stone-400 mb-4 leading-relaxed">
-                  {item?.description?.substring(0, 112)+".."}
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  {item?.title}
+                </h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 font-medium line-clamp-3">
+                  {item?.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="mt-auto flex flex-wrap gap-1.5">
                   {item?.technologies?.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="rounded-lg bg-stone-900 px-3 py-1 text-sm font-medium text-stone-300"
+                      className="px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 rounded-md border border-slate-200 dark:border-slate-700 transition-colors group-hover:border-indigo-500/20"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </motion.div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };
