@@ -33,13 +33,13 @@ export const EXPERIENCES = [
 ];
 
 export const PROJECTS = [
-  {
-    title: "Car-Wash Website",
-    image: project3,
-    description: "A Car Wash Booking Website.",
-    technologies: ["React", "Firebase"],
-    link: "https://carwash305.vercel.app/"
-  },
+  // {
+  //   title: "Car-Wash Website",
+  //   image: project3,
+  //   description: "A Car Wash Booking Website.",
+  //   technologies: ["React", "Firebase"],
+  //   link: "https://carwash305.vercel.app/"
+  // },
   {
     title: "Uni-School (Educationl App)",
     image: 'https://play-lh.googleusercontent.com/335xE8XsV3DduW4fwUQtlnPNaI6igL95Eru6ixuKSuhYxxqICAQvYPEViMSGASbLX2CO=w240-h480-rw',
@@ -54,13 +54,13 @@ export const PROJECTS = [
     technologies: ["React", "Firebase"],
     link: "https://difeholdings.com/"
   },
-  {
-    title: "CarWash App",
-    image: project3,
-    description: "A Car Wash Booking App.",
-    technologies: ["React-Native", "Firebase"],
-    link: "/"
-  },
+  // {
+  //   title: "CarWash App",
+  //   image: project3,
+  //   description: "A Car Wash Booking App.",
+  //   technologies: ["React-Native", "Firebase"],
+  //   link: "/"
+  // },
   // {
   //   title: "Landing Dev Page",
   //   image: "",
@@ -82,7 +82,13 @@ export const PROJECTS = [
     technologies: ["React", "React-Native", "NodeJs", "Firestore", "Twilio"],
     link: "https://play.google.com/store/apps/details?id=com.trego"
   },
-
+  {
+    title: "Bid&Go WebApp",
+    image: "https://join.bidandgo.it/static/media/logo.802edc1ecaba27563d59.png",
+    description: "Bid&Go is sales WebApp designed to simplify the process of Auction. It offers features like integrated messaging, one-click Bidding, personal accounts, and an interactive map to easily find listings near you.",
+    technologies: ["React", "Firebase", "NodeJs", "Firestore", "Twilio"],
+    link: "https://join.bidandgo.it/"
+  },
 ];
 
 export const CONTACT = {

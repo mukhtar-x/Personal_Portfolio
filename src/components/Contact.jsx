@@ -50,7 +50,7 @@ const Contact = () => {
         >
           <div className="absolute -inset-1 bg-gradient-to-tr from-violet-500 to-cyan-500 rounded-[2rem] blur opacity-10 group-hover:opacity-20 transition-opacity duration-700"></div>
 
-          <div className="relative bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 p-10 rounded-[2rem] shadow-2xl">
+          <div className="relative bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-10 rounded-[2rem] shadow-2xl">
             <div className="space-y-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] ml-2">Email Address</label>

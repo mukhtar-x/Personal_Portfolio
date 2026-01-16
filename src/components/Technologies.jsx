@@ -44,17 +44,9 @@ const Technologies = () => {
             transition={{ duration: 0.6, delay: index * 0.1 }}
             className="group relative"
           >
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: tech.delay,
-              }}
-            >
+            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/5 dark:bg-white/5 backdrop-blur-sm">
               <Icon className={`text-5xl lg:text-6xl ${tech.color} transition-transform duration-500 group-hover:scale-110`} />
-            </motion.div>
+            </div>
             <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500">
               {tech.name}
             </span>

@@ -9,13 +9,13 @@ const Hero = () => {
         <div className="w-full lg:w-5/12">
           <div className="flex justify-center lg:justify-end">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="relative group"
             >
               <div className="absolute -inset-1 bg-gradient-to-tr from-violet-500 to-cyan-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-              <div className="relative bg-white/20 dark:bg-slate-900/40 backdrop-blur-2xl rounded-full p-3 border border-white/30 dark:border-slate-800/50 shadow-2xl overflow-hidden">
+              <div className="relative bg-white/20 dark:bg-slate-900/40 backdrop-blur-md rounded-full p-3 border border-white/30 dark:border-slate-800/50 shadow-2xl overflow-hidden">
                 <img
                   src={img}
                   className="rounded-full w-64 h-64 sm:w-72 sm:h-72 lg:w-[470px] lg:h-[470px] object-cover transition-transform duration-700 group-hover:scale-105"

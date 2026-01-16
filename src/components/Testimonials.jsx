@@ -33,7 +33,7 @@ const Testimonials = () => {
           >
             <div className="absolute inset-0 bg-indigo-500/5 dark:bg-emerald-500/5 rounded-[2rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-            <div className="relative p-10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] shadow-xl hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
+            <div className="relative p-10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] shadow-xl hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
               <FaQuoteLeft className="text-3xl text-indigo-500/20 dark:text-emerald-500/20 mb-6" />
 
               <p className="text-slate-600 dark:text-slate-400 italic mb-10 flex-grow leading-relaxed font-medium">

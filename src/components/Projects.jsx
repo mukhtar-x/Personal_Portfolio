@@ -28,7 +28,7 @@ const Projects = () => {
           >
             <div className="absolute -inset-0.5 bg-gradient-to-tr from-indigo-500 to-emerald-500 rounded-2xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-700"></div>
 
-            <div className="relative h-full flex flex-col bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:border-indigo-500/30">
+            <div className="relative h-full flex flex-col bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:border-indigo-500/30">
               <div className="relative h-52 overflow-hidden p-2">
                 <img
                   src={item?.image}
