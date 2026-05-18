@@ -23,12 +23,23 @@
   --border-color: rgba(30, 41, 59, 0.5);
 }
 
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-x: hidden;
-  scroll-behavior: smooth;
 }
 
 h1,
@@ -44,4 +55,13 @@ h6 {
   body {
     @apply bg-slate-50 text-slate-800 dark:bg-[#0f172a] dark:text-slate-100;
   }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }

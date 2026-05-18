@@ -4,7 +4,7 @@ import { FaPaperPlane } from "react-icons/fa";
 
 const Contact = () => {
   return (
-    <div className="pb-24 border-t border-slate-100 dark:border-slate-800/50 pt-24 px-4 lg:px-12">
+    <div className="w-full border-t border-slate-100 dark:border-slate-800/50 pt-10 px-4 lg:px-12">
       <motion.div
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: 40 }}

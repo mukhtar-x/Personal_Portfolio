@@ -5,13 +5,13 @@ import { FaQuoteLeft } from "react-icons/fa";
 
 const Testimonials = () => {
   return (
-    <div className="pb-32 px-4 lg:px-12">
+    <div className="w-full overflow-hidden">
       <motion.div
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: 40 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="text-center mb-20"
+        className="text-center mb-20 px-4"
       >
         <span className="text-xs font-bold uppercase tracking-[0.4em] text-indigo-500 dark:text-emerald-500 mb-4 block">
           Feedback
@@ -21,46 +21,41 @@ const Testimonials = () => {
         </h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {EXPERIENCES?.map((item, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="group relative"
-          >
-            <div className="absolute inset-0 bg-indigo-500/5 dark:bg-emerald-500/5 rounded-[2rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      {/* Infinite Marquee Container */}
+      <div className="relative flex overflow-x-hidden group">
+        {/* We double the content to create a seamless loop */}
+        <div className="animate-marquee flex whitespace-nowrap gap-6 sm:gap-8 py-4 px-4 group-hover:[animation-play-state:paused]">
+          {[...EXPERIENCES, ...EXPERIENCES].map((item, index) => (
+            <div
+              key={index}
+              className="w-[300px] sm:w-[400px] flex-shrink-0 relative group/card"
+            >
+              <div className="p-8 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col whitespace-normal">
+                <FaQuoteLeft className="text-3xl text-indigo-500/20 dark:text-emerald-500/20 mb-6" />
 
-            <div className="relative p-10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] shadow-xl hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
-              <FaQuoteLeft className="text-3xl text-indigo-500/20 dark:text-emerald-500/20 mb-6" />
+                <p className="text-slate-600 dark:text-slate-300 italic mb-8 flex-grow leading-relaxed font-medium line-clamp-4">
+                  "{item?.description}"
+                </p>
 
-              <p className="text-slate-600 dark:text-slate-400 italic mb-10 flex-grow leading-relaxed font-medium">
-                "{item?.description}"
-              </p>
-
-              <div className="flex items-center gap-4 mt-auto">
-                <div className="relative">
-                  <div className="absolute -inset-1 bg-gradient-to-tr from-indigo-500 to-emerald-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                <div className="flex items-center gap-4 mt-auto">
                   <img
                     src={item?.img}
                     alt={item?.role}
-                    className="relative w-14 h-14 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-2 border-white dark:border-slate-800"
+                    className="w-12 h-12 rounded-full object-cover grayscale group-hover/card:grayscale-0 transition-all duration-500 border border-slate-200 dark:border-slate-600"
                   />
-                </div>
-                <div>
-                  <h3 className="text-slate-900 dark:text-white font-bold leading-tight group-hover:text-indigo-600 dark:group-hover:text-emerald-400 transition-colors">
-                    {item?.role}
-                  </h3>
-                  <p className="text-[10px] text-indigo-500 dark:text-emerald-500 font-black uppercase tracking-widest mt-1">
-                    Strategic Partner
-                  </p>
+                  <div>
+                    <h3 className="text-slate-900 dark:text-white font-bold leading-tight group-hover/card:text-indigo-600 dark:group-hover/card:text-emerald-400 transition-colors line-clamp-1">
+                      {item?.role}
+                    </h3>
+                    <p className="text-[10px] text-indigo-500 dark:text-emerald-500 font-black uppercase tracking-widest mt-1">
+                      Strategic Partner
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

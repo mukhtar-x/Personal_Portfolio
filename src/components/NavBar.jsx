@@ -3,8 +3,6 @@ import { Socials } from "../constants/index";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdMenu, MdClose } from "react-icons/md";
 
-import ThemeToggle from "./ThemeToggle";
-
 export const NavBar = () => {
   const name = "Mukhtar Shaikh";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,7 +12,7 @@ export const NavBar = () => {
       whileInView={{ opacity: 1, y: 0 }}
       initial={{ opacity: 0, y: -50 }}
       transition={{ duration: 1 }}
-      className="flex items-center justify-between py-8 px-4 sm:px-5 lg:px-1 bg-transparent sticky top-0 z-50 backdrop-blur-sm"
+      className="flex items-center justify-between py-6 px-4 sm:px-5 lg:px-1 bg-transparent relative z-50"
     >
       <div className="flex flex-shrink-0 items-center">
         <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
@@ -36,7 +34,6 @@ export const NavBar = () => {
             </a>
           ))}
         </div>
-        <ThemeToggle />
         <button
           className={`md:hidden hover:bg-white/20 p-2 transition-transform bg-white/10 rounded-full transition-colors duration-300 flex items-center justify-center text-gray-700 dark:text-gray-200 ${menuOpen ? "-rotate-90" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}

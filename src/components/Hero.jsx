@@ -1,11 +1,11 @@
 import React from "react";
-import img from "../assets/pfp.jfif";
 import { motion } from "framer-motion";
+import { KnightCanvas } from "./KnightObject";
 
 const Hero = () => {
   return (
-    <div className="pb-8 lg:mb-32 pt-20">
-      <div className="flex flex-wrap lg:flex-row-reverse justify-between items-center">
+    <div className="w-full flex items-center justify-center py-4">
+      <div className="flex flex-wrap lg:flex-row-reverse justify-between items-center w-full">
         <div className="w-full lg:w-5/12">
           <div className="flex justify-center lg:justify-end">
             <motion.div
@@ -14,14 +14,10 @@ const Hero = () => {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="relative group"
             >
-              <div className="absolute -inset-1 bg-gradient-to-tr from-violet-500 to-cyan-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-              <div className="relative bg-white/20 dark:bg-slate-900/40 backdrop-blur-md rounded-full p-3 border border-white/30 dark:border-slate-800/50 shadow-2xl overflow-hidden">
-                <img
-                  src={img}
-                  className="rounded-full w-64 h-64 sm:w-72 sm:h-72 lg:w-[470px] lg:h-[470px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  alt="Mukhtar Shaikh"
-                />
-              </div>
+              {/* <div className="absolute -inset-1 bg-gradient-to-tr from-violet-500 to-cyan-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div> */}
+              {/* <div className="relative bg-transparent rounded-full border border-white/10 shadow-2xl overflow-hidden flex items-center justify-center"> */}
+              <KnightCanvas />
+              {/* </div> */}
             </motion.div>
           </div>
         </div>
