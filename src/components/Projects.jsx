@@ -1,169 +1,139 @@
-import React, { useRef, useState, useEffect, useMemo } from "react";
-import { PROJECTS } from "../constants/index";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { PROJECTS, PROJECT_CATEGORIES } from "../constants";
+import { Code, Layers, Smartphone, Palette, FolderGit, Automation, ExternalLink, GitHub } from "./Icons";
 
-const TiltCard = ({ item }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+const catIcons = { code: Code, layers: Layers, smartphone: Smartphone, palette: Palette, git: FolderGit, automation: Automation };
 
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 40 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 40 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <div style={{ perspective: 2000 }} className="w-full flex-none snap-center snap-always relative h-[60vh] lg:h-[70vh]">
-      <motion.div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className="w-full h-full relative rounded-[2rem] overflow-hidden group shadow-2xl border border-white/10 hover:border-cyan-500/50 bg-[#050505]/80 backdrop-blur-sm transition-colors duration-500"
-      >
-        {/* Parallax Image Background */}
-        <div 
-          className="absolute inset-0 w-full h-full"
-          style={{ transform: "translateZ(20px)", transformStyle: "preserve-3d" }}
-        >
-          <img
-            src={item?.image}
-            alt={item?.title}
-            className="absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)] object-cover opacity-50 mix-blend-screen grayscale-[0.2] transition-transform duration-1000 group-hover:scale-105"
-          />
-        </div>
-        
-        {/* Deep Gradient Overlay */}
-        <div 
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"
-          style={{ transform: "translateZ(30px)" }}
-        ></div>
-
-        {/* Floating Content */}
-        <div 
-          className="absolute inset-0 p-8 md:p-12 lg:p-16 flex flex-col justify-end text-white pointer-events-none"
-          style={{ transform: "translateZ(60px)" }}
-        >
-          <div className="transform transition-transform duration-500 group-hover:-translate-y-2">
-            <div className="flex flex-wrap gap-2 mb-5">
-              {item?.technologies?.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-4 py-1.5 text-[10px] md:text-xs font-bold uppercase tracking-widest bg-cyan-500/10 backdrop-blur-md text-cyan-400 rounded-full border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-            
-            <h3 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 tracking-tight drop-shadow-2xl">
-              {item?.title}
-            </h3>
-            
-            <p className="text-slate-300 text-lg md:text-xl leading-relaxed mb-8 max-w-3xl font-medium line-clamp-2 md:line-clamp-3">
-              {item?.description}
-            </p>
-
-            <a
-              href={item?.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pointer-events-auto inline-flex items-center gap-2 md:gap-3 bg-white/5 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-black text-sm md:text-base transition-all hover:bg-cyan-500 hover:border-cyan-500 hover:text-black shadow-[0_0_20px_rgba(6,182,212,0)] hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] group/btn w-max"
-            >
-              View Source
-              <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
-            </a>
-          </div>
-        </div>
-      </motion.div>
+const ProjectCard = ({ item, index }) => (
+  <article
+    className="reveal-scale card-hover group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] flex flex-col transition-all duration-500 hover:border-white/30 hover:bg-white/[0.05] hover:-translate-y-1.5 shadow-xl shadow-black/40"
+    style={{ "--d": `${index * 0.08}s` }}
+  >
+    {/* Thumbnail */}
+    <div className="relative aspect-[16/9] overflow-hidden border-b border-white/10 bg-white/[0.03]">
+      <img
+        src={item.image}
+        alt={item.title}
+        loading="lazy"
+        className="h-full w-full object-cover opacity-60 transition-all duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0c] via-transparent to-transparent opacity-80" />
+      {/* Category tag */}
+      <span className="absolute top-2.5 right-2.5 rounded-md border border-white/10 bg-black/70 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/70 backdrop-blur-md shadow-sm">
+        {item.category}
+      </span>
     </div>
-  );
-};
 
-const Projects = () => {
-  const scrollContainerRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
+    {/* Content */}
+    <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-4.5">
+      <h3 className="text-sm font-bold tracking-tight text-white leading-snug transition-colors group-hover:text-emerald-300">
+        {item.title}
+      </h3>
+      <p className="text-xs text-white/50 leading-relaxed line-clamp-2">
+        {item.description}
+      </p>
 
-  const projectsList = useMemo(() => PROJECTS, []);
-
-  // Auto-scroll logic
-  useEffect(() => {
-    if (isHovered) return;
-
-    const interval = setInterval(() => {
-      if (scrollContainerRef.current) {
-        const { clientWidth, scrollLeft, scrollWidth } = scrollContainerRef.current;
-        const itemWidth = clientWidth + 24; 
-        
-        const currentIndex = Math.round(scrollLeft / itemWidth);
-        let nextIndex = currentIndex + 1;
-        
-        if (nextIndex * itemWidth >= scrollWidth - 10) {
-          nextIndex = 0;
-        }
-        
-        scrollContainerRef.current.scrollTo({ 
-          left: nextIndex * itemWidth, 
-          behavior: "smooth" 
-        });
-      }
-    }, 4000); 
-
-    return () => clearInterval(interval);
-  }, [isHovered]);
-
-  return (
-    <div className="w-full max-w-7xl mx-auto">
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: 40 }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-12 text-center md:text-left"
-      >
-        <h2 className="text-4xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-4">
-          Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-400 dark:from-violet-400 dark:to-cyan-400">Projects</span>
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 font-medium max-w-xl mx-auto md:mx-0">
-          Swipe to explore some of my recent work and featured applications.
-        </p>
-      </motion.div>
-
-      <div 
-        ref={scrollContainerRef}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onTouchStart={() => setIsHovered(true)}
-        onTouchEnd={() => setIsHovered(false)}
-        className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full"
-      >
-        {projectsList.map((item, index) => (
-          <TiltCard key={index} item={item} />
+      {/* Tech tags */}
+      <div className="flex flex-wrap gap-1 mt-1">
+        {item.technologies.map((tech, i) => (
+          <span
+            key={i}
+            className="rounded-md border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-[9px] font-medium text-white/60 transition-colors hover:border-white/20 hover:text-white"
+          >
+            {tech}
+          </span>
         ))}
       </div>
+
+      {/* Links */}
+      <div className="flex items-center gap-4 mt-auto pt-3 border-t border-white/[0.06]">
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-white/60 hover:text-emerald-400 transition-colors duration-300"
+        >
+          <span className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+            <ExternalLink width={13} height={13} className="text-white/60 group-hover/link:text-emerald-400 transition-colors" />
+          </span>
+          Live
+        </a>
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors duration-300"
+        >
+          <span className="transition-transform duration-300 group-hover/link:scale-110">
+            <GitHub width={13} height={13} className="text-white/60 group-hover/link:text-white transition-colors" />
+          </span>
+          Source
+        </a>
+      </div>
     </div>
+  </article>
+);
+
+const Projects = () => {
+  const [active, setActive] = useState("All");
+
+  const filtered = useMemo(() => {
+    if (active === "All") return PROJECTS;
+    return PROJECTS.filter((p) => p.category === active);
+  }, [active]);
+
+  return (
+    <section id="work" className="relative px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl">
+        
+        {/* Header & Filter Tabs Combined Row */}
+        <div className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-4 border-b border-white/10" style={{ "--d": "0.1s" }}>
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40 mb-1.5 block">
+              Selected Work
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Projects that <span className="gradient-text">ship</span>
+            </h2>
+          </div>
+
+          {/* Filter tabs */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {PROJECT_CATEGORIES.map((cat) => {
+              const Icon = catIcons[cat.icon];
+              const isActive = active === cat.label;
+              return (
+                <button
+                  key={cat.label}
+                  onClick={() => setActive(cat.label)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-300 active:scale-95 ${
+                    isActive
+                      ? "border-white/30 bg-white text-black shadow-md shadow-white/10 scale-105"
+                      : "border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/25 hover:bg-white/[0.04]"
+                  }`}
+                >
+                  {Icon && <Icon width={13} height={13} className={isActive ? "text-black" : "text-white/60"} />}
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filtered.map((item, i) => (
+            <ProjectCard key={item.title} item={item} index={i} />
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-20 text-white/30">
+            <p className="text-sm">No projects in this category yet.</p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 

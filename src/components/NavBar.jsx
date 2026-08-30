@@ -1,71 +1,138 @@
-import React, { useState } from "react";
-import { Socials } from "../constants/index";
-import { motion, AnimatePresence } from "framer-motion";
-import { MdMenu, MdClose } from "react-icons/md";
+import React, { useState, useEffect } from "react";
+import { NAV_LINKS, SOCIALS, PERSON } from "../constants";
+import { Logo, Menu, Close, GitHub, LinkedIn, Instagram, XTwitter } from "./Icons";
 
-export const NavBar = () => {
-  const name = "Mukhtar Shaikh";
+const socialMap = { github: GitHub, linkedin: LinkedIn, instagram: Instagram, twitter: XTwitter };
+
+const NavBar = () => {
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  return (
-    <motion.nav
-      whileInView={{ opacity: 1, y: 0 }}
-      initial={{ opacity: 0, y: -50 }}
-      transition={{ duration: 1 }}
-      className="flex items-center justify-between py-6 px-4 sm:px-5 lg:px-1 bg-transparent relative z-50"
-    >
-      <div className="flex flex-shrink-0 items-center">
-        <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
-          {name}
-        </h1>
-      </div>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-      <div className="flex items-center gap-6">
-        <div className=" gap-4 hidden md:flex">
-          {Socials.map((item, index) => (
+  const handleNav = (e, href) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <nav
+        className={`mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-500 ${
+          scrolled ? "py-2.5" : "py-4"
+        }`}
+        style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
+      >
+        {/* Logo */}
+        <a
+          href="#top"
+          onClick={(e) => handleNav(e, "#top")}
+          className="group flex items-center gap-2 text-white"
+          aria-label={PERSON.name}
+        >
+          <span className="text-white/70 transition-all duration-500 group-hover:text-white">
+            <Logo />
+          </span>
+          <span className="hidden sm:block text-sm font-semibold tracking-tight text-white/80 group-hover:text-white transition-colors">
+            {PERSON.name.split(" ")[0]}<span className="text-white/40">.</span>
+          </span>
+        </a>
+
+        {/* Desktop nav */}
+        <div
+          className={`hidden md:flex items-center gap-0.5 rounded-lg px-1.5 py-1.5 transition-all duration-500 ${
+            scrolled ? "glass-strong" : "glass"
+          }`}
+        >
+          {NAV_LINKS.map((item) => (
             <a
-              href={item?.link}
-              key={index}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors duration-300 text-2xl"
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNav(e, item.href)}
+              className="group relative px-3 py-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors duration-300 rounded-md"
             >
-              {item?.icon()}
+              {item.label}
+              <span className="absolute left-1/2 -bottom-0.5 h-px w-0 -translate-x-1/2 bg-white/40 transition-all duration-300 group-hover:w-1/2" />
             </a>
           ))}
         </div>
-        <button
-          className={`md:hidden hover:bg-white/20 p-2 transition-transform bg-white/10 rounded-full transition-colors duration-300 flex items-center justify-center text-gray-700 dark:text-gray-200 ${menuOpen ? "-rotate-90" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle Menu"
-        >
-          <MdMenu size={25} />
-        </button>
-      </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="absolute top-full right-0 w-1/6 rounded-lg bg-white/20 backdrop-blur-md shadow-lg flex flex-col items-center gap-8 py-8 md:hidden border-t-2 dark:border-purple-500 border-gray-200 dark:border-gray-800"
-          >
-            {Socials.map((item, index) => (
+        {/* Desktop socials */}
+        <div className="hidden md:flex items-center gap-0.5 rounded-lg glass px-2 py-1.5">
+          {SOCIALS.map((s) => {
+            const Icon = socialMap[s.icon];
+            return (
               <a
-                href={item?.link}
-                key={index}
+                key={s.name}
+                href={s.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-400 hover:scale-110 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-300 text-3xl"
-                onClick={() => setMenuOpen(false)}
+                aria-label={s.name}
+                className="group p-1.5 rounded-md text-white/50 hover:text-white hover:bg-white/5 transition-all duration-300"
               >
-                {item?.icon()}
+                <Icon width={16} height={16} />
               </a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+            );
+          })}
+        </div>
+
+        {/* Mobile toggle */}
+        <button
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg glass text-white"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <Close width={20} height={20} /> : <Menu width={20} height={20} />}
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-400 px-4 ${
+          menuOpen ? "max-h-[360px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+        style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
+      >
+        <div className="glass-strong rounded-lg p-3 flex flex-col gap-0.5">
+          {NAV_LINKS.map((item, i) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNav(e, item.href)}
+              className="px-3 py-2.5 rounded-md text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300"
+              style={{ animation: menuOpen ? `fadeInUp 0.35s cubic-bezier(0.16,1,0.3,1) forwards` : "none", animationDelay: `${i * 0.04}s` }}
+            >
+              {item.label}
+            </a>
+          ))}
+          <div className="flex items-center gap-1 px-1 pt-2.5 mt-1.5 border-t border-white/10">
+            {SOCIALS.map((s) => {
+              const Icon = socialMap[s.icon];
+              return (
+                <a
+                  key={s.name}
+                  href={s.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  className="p-2 rounded-md text-white/50 hover:text-white hover:bg-white/5 transition-all duration-300"
+                >
+                  <Icon width={18} height={18} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };
+
+export default NavBar;

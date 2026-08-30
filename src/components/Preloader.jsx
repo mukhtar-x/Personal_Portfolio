@@ -1,34 +1,32 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 
 const Preloader = () => {
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950"
-        >
-            <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="text-center"
-            >
-                <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-white">
-                    Mukhtar <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-cyan-500">Shaikh</span>
-                </h1>
-                <div className="mt-4 h-1 w-24 mx-auto bg-slate-800 rounded-full overflow-hidden">
-                    <motion.div
-                        className="h-full bg-gradient-to-r from-violet-500 to-cyan-500"
-                        initial={{ width: "0%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: 1.5, ease: "easeInOut" }}
-                    />
-                </div>
-            </motion.div>
-        </motion.div>
-    );
+  const [exit, setExit] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setExit(true), 1400);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b0b0c] transition-opacity duration-500"
+      style={{
+        opacity: exit ? 0 : 1,
+        pointerEvents: exit ? "none" : "auto",
+        transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)",
+      }}
+    >
+      <div className="flex flex-col items-center gap-4">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white anim-fade-up">
+          Mukhtar <span className="gradient-text">Shaikh</span>
+        </h1>
+        <div className="h-0.5 w-20 rounded-full bg-white/5 overflow-hidden">
+          <div className="preloader-bar h-full w-full" />
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Preloader;

@@ -6,7 +6,11 @@ export default {
   ],
   darkMode: 'class',
   theme: {
-    extend: {},
+    extend: {
+      scale: {
+        103: '1.03',
+      },
+    },
   },
   plugins: [],
 }
